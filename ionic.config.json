@@ -1,0 +1,7 @@
+{
+  "name": "laboratorio4CS103014",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular-standalone"
+}
