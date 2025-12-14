@@ -3,7 +3,8 @@
 // The list of file replacements can be found in `angular.json`.
 
 export const environment = {
-  production: false
+  production: false,
+  model_url: 'https://teachablemachine.withgoogle.com/models/AcqpLWLja/model.json'
 };
 
 /*

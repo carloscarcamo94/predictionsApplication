@@ -1,20 +1,57 @@
-<ion-header [translucent]="true">
-  <ion-toolbar>
-    <ion-title>
-      Blank
-    </ion-title>
+<ion-header>
+  <ion-toolbar color="dark">
+    <ion-title>PRG4 CS103014</ion-title>
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">Blank</ion-title>
-    </ion-toolbar>
-  </ion-header>
+<ion-content mode="ios" color="dark">
+  <!-- Botones para elegir la fuente de imagen -->
+  <ion-button expand="block" color="primary" (click)="takePicture(CameraSource.Camera)">
+    <ion-icon slot="start" name="camera"></ion-icon>
+    Usar Cámara
+  </ion-button>
+  <ion-button expand="block" color="secondary" (click)="takePicture(CameraSource.Photos)">
+    <ion-icon slot="start" name="image"></ion-icon>
+    Seleccionar de Galería
+  </ion-button>
+  <!-- La tarjeta se mostrará cuando se obtengan las predicciones -->
+  @if(predictions.length > 0){
+  <ion-card color="medium">
+    <ion-card-header>
+      <ion-card-title class="ion-text-center">
+        <h2>
+          Predicciones del Modelo
+        </h2>
+      </ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <!-- Imagen capturada -->
+      @if(imageUrl){
+        <div class="img-container">
+          <img [src]="imageUrl" alt="Imagen seleccionada" />
+        </div>
+      }
 
-  <div id="container">
-    <strong>Ready to create an app?</strong>
-    <p>Start with Ionic <a target="_blank" rel="noopener noreferrer" href="https://ionicframework.com/docs/components">UI Components</a></p>
-  </div>
+      <!-- Predicciones -->
+      <ion-grid>
+        <ion-row>
+          @for (prediction of predictions; track $index) {
+          <ion-col size="4">
+            <ion-label color="light">
+              {{ prediction.label }}
+            </ion-label>
+          </ion-col>
+          <ion-col size="6">
+            <ion-progress-bar [value]="prediction.probability" [color]="prediction.color">
+            </ion-progress-bar>
+          </ion-col>
+          <ion-col size="2">
+            <ion-label [color]="prediction.color">{{ (prediction.probability * 100).toFixed(2) }}%</ion-label>
+          </ion-col>
+          }
+        </ion-row>
+      </ion-grid>
+    </ion-card-content>
+  </ion-card>
+  }
 </ion-content>
